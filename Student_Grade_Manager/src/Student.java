@@ -1,6 +1,9 @@
+import java.awt.desktop.SystemEventListener;
+
 public class Student {
     // Maximum allowed grade for any subject
     public static final double MAX_GRADE = 100.0;
+    public static final double MIN_PASSED_AVERAGE_GRADE = 60.0;
 
     // Tracks the total number of created Student objects
     private static int studentCount;
@@ -71,9 +74,7 @@ public class Student {
             System.out.println( "Invalid Math Grade Entered!!!" );
             System.out.println( "Grade must be a positive or zero value that does not exceed " + MAX_GRADE);
         }
-        else {
-            this.mathGrade = mathGrade;
-        }
+        this.mathGrade = mathGrade;
     }
 
     // Returns the science grade
@@ -87,9 +88,7 @@ public class Student {
             System.out.println( "Invalid Science Grade Entered!!!" );
             System.out.println( "Grade must be a positive or zero value that does not exceed " + MAX_GRADE);
         }
-        else {
-            this.scienceGrade = scienceGrade;
-        }
+        this.scienceGrade = scienceGrade;
     }
 
     // Returns the average of the maths and science grades
