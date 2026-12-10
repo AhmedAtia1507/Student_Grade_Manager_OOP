@@ -151,11 +151,8 @@ public class Main {
             System.out.println("Student Found!! Here is his/her information:");
             foundStudent.displayInfo();
 
-            System.out.println("Please enter the to-be-updated maths grade for the student: ");
-            double newMathsGrade = inputScanner.nextDouble();
-
-            System.out.println("Please enter the to-be-updated science grade for the student: ");
-            double newScienceGrade = inputScanner.nextDouble();
+            double newMathsGrade = getStudentGrade(inputScanner, "maths");
+            double newScienceGrade = getStudentGrade(inputScanner, "science");
 
             foundStudent.setMathGrade(newMathsGrade);
             foundStudent.setScienceGrade(newScienceGrade);
@@ -187,11 +184,16 @@ public class Main {
     public static void displayPassedStudents(
             Student[] students
     ) {
-        System.out.println("Here are the passed students' info:");
+        int numPassedStudents = 0;
         for ( int index = 0; index < students.length; index++ ) {
-            if ( students[index].getAverage() >= Student.MIN_PASSED_AVERAGE_GRADE ) {
+            if ( students[index].getStatus().equals("Pass") ) {
                 students[index].displayInfo();
+                numPassedStudents++;
             }
+        }
+
+        if ( numPassedStudents == 0 ) {
+            System.out.println( "No passed students found in the system!!!" );
         }
     }
 
@@ -202,7 +204,7 @@ public class Main {
         int numFailed = 0;
 
         for ( int index = 0; index < students.length; index++ ) {
-            if ( students[index].getAverage() >= Student.MIN_PASSED_AVERAGE_GRADE ) {
+            if (  students[index].getStatus().equals("Pass") ) {
                 numPassed++;
             }
             else {

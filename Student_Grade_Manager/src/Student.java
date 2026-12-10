@@ -73,6 +73,7 @@ public class Student {
         if ( isInvalidGrade(mathGrade) ) {
             System.out.println( "Invalid Math Grade Entered!!!" );
             System.out.println( "Grade must be a positive or zero value that does not exceed " + MAX_GRADE);
+            return;
         }
         this.mathGrade = mathGrade;
     }
@@ -87,6 +88,7 @@ public class Student {
         if ( isInvalidGrade(scienceGrade) ) {
             System.out.println( "Invalid Science Grade Entered!!!" );
             System.out.println( "Grade must be a positive or zero value that does not exceed " + MAX_GRADE);
+            return;
         }
         this.scienceGrade = scienceGrade;
     }
@@ -99,7 +101,7 @@ public class Student {
     // "Pass" ---> Average grade >= 60
     // "Fail" ---> Otherwise
     public String getStatus() {
-        return ( ( this.getAverage() >= 60 ) ? "Pass" : "Fail" );
+        return ( ( this.getAverage() >= MIN_PASSED_AVERAGE_GRADE ) ? "Pass" : "Fail" );
     }
 
     // Displays the student full information
